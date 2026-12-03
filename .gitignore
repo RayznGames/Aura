@@ -1,0 +1,5 @@
+.venv
+__pycache__
+models/gemma-4-26B-A4B-it-QAT-GGUF
+models/gemma-4-E2B-it-GGUF
+models/gemma-4-E4B-it-GGUF

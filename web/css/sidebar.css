@@ -1,0 +1,368 @@
+/* ======================================================================
+   Aura 2.0
+   web/css/sidebar.css
+
+   Sidebar component styling.
+
+   Responsibilities
+   ----------------
+   • Sidebar appearance
+   • Conversation list
+   • Conversation items
+   • Action buttons
+   • Empty state
+
+   This stylesheet consumes the Aura Design System defined in
+   themes.css.
+
+   No layout outside of the sidebar belongs here.
+   ====================================================================== */
+
+
+/* ======================================================================
+   Sidebar
+   ====================================================================== */
+
+#sidebar {
+
+    background: var(--sidebar-background);
+
+    border-right:
+        var(--border-width)
+        solid
+        var(--border-color);
+
+}
+
+
+/* ======================================================================
+   Header
+   ====================================================================== */
+
+#sidebar-header {
+
+    border-bottom:
+        var(--border-width)
+        solid
+        var(--border-color);
+
+}
+
+
+#application-title {
+
+    font-size: var(--font-size-xl);
+
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--text-primary);
+
+    user-select: none;
+
+}
+
+
+/* ======================================================================
+   New Conversation Button
+   ====================================================================== */
+
+#new-conversation {
+
+    width: 100%;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    border:
+        var(--border-width)
+        solid
+        var(--button-border);
+
+    border-radius: var(--radius-md);
+
+    background: var(--button-background);
+
+    color: var(--button-text);
+
+    font-size: var(--font-size-sm);
+
+    font-weight: var(--font-weight-medium);
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+
+#new-conversation:hover {
+
+    background: var(--button-hover);
+
+}
+
+
+#new-conversation:active {
+
+    background: var(--button-active);
+
+}
+
+
+#new-conversation:focus-visible {
+
+    box-shadow:
+        0 0 0
+        var(--border-width-heavy)
+        var(--accent-color);
+
+}
+
+
+/* ======================================================================
+   Conversation List
+   ====================================================================== */
+
+#conversation-list {
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+
+        var(--scrollbar-thumb)
+
+        transparent;
+
+}
+
+
+/* ======================================================================
+   Conversation Item
+   ====================================================================== */
+
+.conversation-item {
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    padding:
+
+        var(--spacing-sm)
+
+        var(--spacing-md);
+
+    border-bottom:
+
+        var(--border-width)
+
+        solid
+
+        var(--border-subtle);
+
+    background: transparent;
+
+    color: var(--text-primary);
+
+    cursor: pointer;
+
+    user-select: none;
+
+    transition:
+
+        background-color var(--transition-fast),
+
+        color var(--transition-fast);
+
+}
+
+
+.conversation-item:hover {
+
+    background: var(--conversation-hover);
+
+}
+
+
+.conversation-item.active {
+
+    background: var(--conversation-active);
+
+    font-weight: var(--font-weight-semibold);
+
+}
+
+
+.conversation-item.selected {
+
+    background: var(--conversation-selected);
+
+}
+
+
+/* ======================================================================
+   Conversation Title
+   ====================================================================== */
+
+.conversation-title {
+
+    flex: 1;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    font-size: var(--font-size-md);
+
+}
+
+
+/* ======================================================================
+   Conversation Actions
+   ====================================================================== */
+
+.conversation-actions {
+
+    display: flex;
+
+    gap: var(--spacing-2xs);
+
+    opacity: 0;
+
+    transition:
+
+        opacity var(--transition-fast);
+
+}
+
+
+.conversation-item:hover .conversation-actions {
+
+    opacity: 1;
+
+}
+
+
+.conversation-action {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 28px;
+
+    height: 28px;
+
+    border: none;
+
+    border-radius: var(--radius-sm);
+
+    background: transparent;
+
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition:
+
+        background-color var(--transition-fast),
+
+        color var(--transition-fast);
+
+}
+
+
+.conversation-action:hover {
+
+    background: var(--button-hover);
+
+    color: var(--text-primary);
+
+}
+
+
+.conversation-action:focus-visible {
+
+    box-shadow:
+
+        0 0 0
+
+        var(--border-width-heavy)
+
+        var(--accent-color);
+
+}
+
+
+/* ======================================================================
+   Empty Sidebar
+   ====================================================================== */
+
+.sidebar-empty {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    height: 100%;
+
+    padding: var(--spacing-xl);
+
+    text-align: center;
+
+    color: var(--text-secondary);
+
+    font-size: var(--font-size-sm);
+
+    line-height: var(--line-height-reading);
+
+    user-select: none;
+
+}
+
+
+/* ======================================================================
+   Scrollbars
+   ====================================================================== */
+
+#conversation-list::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+
+#conversation-list::-webkit-scrollbar-track {
+
+    background: transparent;
+
+}
+
+
+#conversation-list::-webkit-scrollbar-thumb {
+
+    background: var(--scrollbar-thumb);
+
+    border-radius: var(--radius-round);
+
+}
+
+
+#conversation-list::-webkit-scrollbar-thumb:hover {
+
+    background: var(--scrollbar-thumb-hover);
+
+}

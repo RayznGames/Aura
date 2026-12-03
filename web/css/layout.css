@@ -1,0 +1,266 @@
+/* ======================================================================
+   Aura 2.0
+   web/css/layout.css
+
+   Global application layout.
+
+   Responsibilities
+   ----------------
+   • CSS reset
+   • Root application layout
+   • Sidebar / chat positioning
+   • Responsive layout
+   • Shared sizing
+
+   All visual constants (spacing, typography, transitions, dimensions)
+   are provided by themes.css through the Aura Design System.
+
+   This stylesheet intentionally contains no colors or component styling.
+   ====================================================================== */
+
+
+/* ======================================================================
+   Reset
+   ====================================================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+
+}
+
+
+/* ======================================================================
+   Root
+   ====================================================================== */
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+}
+
+
+body {
+
+    overflow: hidden;
+
+}
+
+
+/* ======================================================================
+   Application
+   ====================================================================== */
+
+#aura-app {
+
+    display: flex;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+}
+
+
+/* ======================================================================
+   Sidebar
+   ====================================================================== */
+
+#sidebar {
+
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    width: var(--sidebar-width);
+
+    min-width: var(--sidebar-min-width);
+
+    max-width: var(--sidebar-max-width);
+
+    overflow: hidden;
+
+}
+
+
+#sidebar-header {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-md);
+
+}
+
+
+#conversation-list {
+
+    flex: 1;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+}
+
+
+/* ======================================================================
+   Chat Panel
+   ====================================================================== */
+
+#chat-panel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    overflow: hidden;
+
+}
+
+
+#chat-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-md);
+
+}
+
+
+#chat-history {
+
+    flex: 1;
+
+    overflow-x: hidden;
+
+    overflow-y: auto;
+
+    padding: var(--spacing-lg);
+
+}
+
+
+#chat-input {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-md);
+
+}
+
+
+/* ======================================================================
+   Shared Form Layout
+   ====================================================================== */
+
+#prompt-input {
+
+    flex: 1;
+
+    min-height: var(--input-min-height);
+
+    max-height: var(--input-max-height);
+
+    resize: vertical;
+
+}
+
+
+#send-button {
+
+    flex-shrink: 0;
+
+}
+
+
+/* ======================================================================
+   Responsive
+   ====================================================================== */
+
+@media (max-width: 900px) {
+
+    #sidebar {
+
+        width: 280px;
+
+        min-width: 220px;
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    #aura-app {
+
+        flex-direction: column;
+
+    }
+
+    #sidebar {
+
+        width: 100%;
+
+        min-width: 0;
+
+        max-width: none;
+
+        height: 35%;
+
+    }
+
+    #chat-panel {
+
+        height: 65%;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    #chat-input {
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+    }
+
+    #send-button {
+
+        width: 100%;
+
+    }
+
+}

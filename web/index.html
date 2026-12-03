@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="application-name" content="Aura 2.0">
+    <meta name="description" content="Aura 2.0 Local AI Framework">
+
+    <title>Aura 2.0</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/sidebar.css">    
+    <link rel="stylesheet" href="css/chat.css?v=agent-mode-fix-2">
+    <link rel="stylesheet" href="css/configuration.css">
+    <link rel="stylesheet" href="css/memory.css">
+    <link rel="stylesheet" href="css/markdown.css">
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+</head>
+
+<body>
+    <div id="aura-app">
+        <!-- ========================================================= -->
+        <!-- Sidebar                                                    -->
+        <!-- ========================================================= -->
+        <aside id="sidebar">
+
+            <header id="sidebar-header">
+                <div class="loading-widget"></div>
+               <!-- <h1 id="application-title">Aura</h1>  ========================================================= -->
+
+                <button
+                    id="new-conversation"
+                    type="button"
+                    aria-label="Create New Conversation">
+                    New Conversation
+                </button>
+            </header>
+
+            <nav
+                id="conversation-list"
+                aria-label="Conversations">
+                <!-- Conversations are dynamically inserted here -->
+            </nav>
+            
+        <!-- ========================================================= -->
+        <!-- Configuration                                             -->
+        <!-- ========================================================= -->
+
+        <div class="sidebar-footer-controls">
+
+            <button
+                id="memory-button"
+                class="sidebar-control-button"
+                type="button"
+                aria-label="Open memory">
+                Memory
+            </button>
+
+            <button
+                id="configuration-profiles-button"
+                class="settings-button sidebar-control-button"
+                type="button"
+                aria-label="Open settings">
+                Settings
+            </button>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Memory                                                     -->
+        <!-- ========================================================= -->
+
+        <div
+            id="memory-overlay"
+            class="memory-overlay"
+            hidden>
+
+            <section
+                id="memory-window"
+                class="memory-window"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="memory-title">
+
+                <header class="memory-header">
+
+                    <div>
+                        <h2 id="memory-title">
+                            Memory
+                        </h2>
+
+                        <div
+                            id="memory-subtitle"
+                            class="memory-subtitle">
+                            No memory loaded
+                        </div>
+                    </div>
+
+                    <button
+                        id="memory-close"
+                        class="memory-close"
+                        type="button"
+                        aria-label="Close memory">
+                        ×
+                    </button>
+
+                </header>
+
+                <div
+                    id="memory-body"
+                    class="memory-body">
+                    <!-- Rendered by memory.js -->
+                </div>
+
+                <footer class="memory-footer">
+
+                    <span
+                        id="memory-status"
+                        class="memory-status"
+                        aria-live="polite">
+                    </span>
+
+                    <button
+                        id="memory-dismiss"
+                        class="memory-dismiss"
+                        type="button">
+                        Close
+                    </button>
+
+                </footer>
+
+            </section>
+
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- Memory Notification                                       -->
+        <!-- ========================================================= -->
+
+        <div
+            id="memory-toast-region"
+            class="memory-toast-region"
+            aria-live="polite"
+            aria-atomic="true">
+        </div>
+
+        <div
+            id="configuration-overlay"
+            class="configuration-overlay"
+            hidden>
+
+            <div
+                id="configuration-window"
+                class="configuration-window"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="configuration-title">
+
+                <div class="configuration-header">
+
+                    <div>
+                        <h2 id="configuration-title">
+                            Profile Management
+                        </h2>
+
+                        <span
+                            id="configuration-profile-name"
+                            class="configuration-current-profile">
+                            No Profile
+                        </span>
+                    </div>
+
+                    <button
+                        id="configuration-close"
+                        class="configuration-close"
+                        type="button"
+                        aria-label="Close settings">
+                        ×
+                    </button>
+
+                </div>
+
+                <div class="configuration-body">
+
+                    <aside class="configuration-sidebar">
+
+                        <div class="configuration-sidebar-header">
+
+                            <div class="configuration-sidebar-title">
+                                Profiles
+                            </div>
+
+                            <button id="configuration-create" 
+                            class="configuration-profile configuration-profile-create" 
+                            type="button">
+                                + Create Profile
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="configuration-profiles"
+                            class="configuration-profiles">
+                        </div>
+
+                    </aside>
+
+                    <main class="configuration-editor">
+
+                        <div
+                            id="configuration-settings"
+                            class="configuration-settings">
+                        </div>
+
+                    </main>
+
+                </div>
+
+                <div class="configuration-footer">
+
+                    <span
+                        id="configuration-status"
+                        class="configuration-status">
+                    </span>
+
+                    <button
+                        id="configuration-save"
+                        class="configuration-save"
+                        type="button">
+                        Save Profile
+                    </button>
+
+                    <button
+                        id="configuration-activate"
+                        class="configuration-activate"
+                        type="button">
+                        Activate Profile
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+        </aside>
+
+        <!-- ========================================================= -->
+        <!-- Main Chat Panel                                            -->
+        <!-- ========================================================= -->
+
+        <main id="chat-panel">
+
+            <header id="chat-header">
+
+                <div id="conversation-title">
+                    No Conversation Selected
+                </div>
+
+                <div id="connection-status" class="status-disconnected">
+                    ● Disconnected
+                </div>
+
+            </header>
+
+            <section
+                id="chat-history"
+                aria-label="Conversation">
+                <!-- Messages are dynamically inserted here -->
+            </section>
+
+            <footer id="chat-input">
+
+                <div
+                    id="image-preview"
+                    class="chat-image-preview"
+                    aria-live="polite">
+                </div>
+
+                <div class="chat-input-row">
+
+                    <button
+                        id="image-button"
+                        class="chat-attachment-button"
+                        type="button"
+                        aria-label="Attach image"
+                        title="Attach image">
+                        +
+                    </button>
+                    <button
+                        id="agent-mode-button"
+                        class="chat-mode-button"
+                        type="button"
+                        aria-label="Toggle agent mode"
+                        aria-pressed="false"
+                        title="Agent mode">
+                        Agent
+                    </button>
+                    <button
+                        id="emoji-button"
+                        class="chat-emoji-button"
+                        type="button"
+                        aria-label="Insert emoji"
+                        title="Emoji">
+                        😀
+                    </button>
+
+                    <input
+                        id="image-input"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        hidden>
+
+                    <textarea
+                        id="prompt-input"
+                        placeholder="Send a message..."
+                        rows="4"
+                        spellcheck="true"
+                        autocomplete="off"></textarea>
+
+                    <button
+                        id="send-button"
+                        type="button"
+                        aria-label="Send Message">
+                        Send
+                    </button>
+
+                </div>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div id="agent-plan-overlay" class="agent-plan-overlay" hidden>
+        <section class="agent-plan-window" role="dialog" aria-modal="false" aria-labelledby="agent-plan-title">
+            <header class="agent-plan-header">
+                <div>
+                    <h2 id="agent-plan-title">Agent task plan</h2>
+                    <p id="agent-plan-status" aria-live="polite">Agent mode enabled. Enter a task to begin.</p>
+                </div>
+                <button id="agent-plan-close" type="button" aria-label="Disable agent mode">×</button>
+            </header>
+            <div id="agent-plan-goal" class="agent-plan-goal"></div>
+            <ol id="agent-plan-steps" class="agent-plan-steps"></ol>
+            <footer class="agent-plan-footer">
+                <button id="agent-cancel-button" type="button" disabled>Cancel agent</button>
+            </footer>
+        </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- JavaScript Modules                                         -->
+    <!-- Loaded after the DOM for simpler initialization.           -->
+    <!-- ========================================================= -->
+
+    <script src="js/socket.js"></script>
+    <script src="js/protocol.js"></script>
+    <script src="vendor/marked.umd.js"></script>
+    <script src="vendor/katex/katex.min.js"></script>
+    <script src="js/markdown.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/chat.js?v=agent-mode-fix-2"></script>
+    <script src="js/configuration.js"></script>
+    <script src="js/memory.js"></script>
+    <script src="js/ui.js"></script>
+    <!-- <script src="highlight.min.js"></script> -->
+</body>
+</html>

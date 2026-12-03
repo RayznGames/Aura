@@ -1,0 +1,707 @@
+/* ======================================================================
+   Aura 2.0
+   web/css/chat.css
+
+   Chat interface styling.
+
+   Responsibilities
+   ----------------
+   • Chat header
+   • Connection status
+   • Message containers
+   • Message bubbles
+   • User / Assistant / System messages
+   • Input controls
+   • Streaming indicator
+
+   All sizing, spacing, typography and animation values are provided
+   by the Aura Design System (themes.css).
+
+   This stylesheet intentionally contains no application layout.
+   ====================================================================== */
+
+
+/* ======================================================================
+   Chat Header
+   ====================================================================== */
+
+#chat-header {
+    background: var(--panel-background);
+    border-bottom:
+        var(--border-width)
+        solid
+        var(--border-color);
+}
+
+#conversation-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ======================================================================
+   Connection Status
+   ====================================================================== */
+
+#connection-status {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    user-select: none;
+}
+
+
+.status-connected {
+    color: var(--status-connected);
+}
+
+.status-connecting {
+    color: var(--status-connecting);
+}
+
+.status-reconnecting {
+    color: var(--status-warning);
+}
+
+.status-disconnected {
+    color: var(--status-disconnected);
+}
+
+
+/* ======================================================================
+   Chat History
+   ====================================================================== */
+
+#chat-history {
+    background: var(--chat-background);
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--scrollbar-thumb)
+        transparent;
+}
+
+
+#chat-history::-webkit-scrollbar {
+    width: 8px;
+}
+
+
+#chat-history::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+#chat-history::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: var(--radius-round);
+}
+
+
+#chat-history::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+}
+
+
+/* ======================================================================
+   Message Container
+   ====================================================================== */
+
+.chat-message {
+    display: flex;
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+}
+
+
+.chat-message:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ======================================================================
+   Message Bubble
+   ====================================================================== */
+
+.message-bubble {
+    max-width: min(
+        var(--chat-max-width),
+        85% );
+
+    padding:
+        var(--spacing-md)
+        var(--spacing-lg);
+
+    border:
+        var(--border-width)
+        solid
+        var(--message-border);
+
+    border-radius: var(--radius-lg);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ======================================================================
+   Generation Statistics
+   ====================================================================== */
+
+.generation-statistics {       
+    display: inline-block;
+    background: #00327c;
+    border-radius: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-xs);
+    border:var(--border-width);
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    line-height: 1;
+    user-select: none;
+}
+
+/* ======================================================================
+   User Message
+   ====================================================================== */
+
+.chat-message.user {
+    justify-content: flex-end;
+}
+
+
+.chat-message.user .message-bubble {
+    background: var(--user-message-background);
+    color: var(--user-message-text);
+}
+
+
+/* ======================================================================
+   Assistant Message
+   ====================================================================== */
+
+.chat-message.assistant {
+    justify-content: flex-start;
+}
+
+
+.chat-message.assistant .message-bubble {
+    background: var(--assistant-message-background);
+    color: var(--assistant-message-text);
+}
+
+
+/* ======================================================================
+   System Message
+   ====================================================================== */
+
+.chat-message.system {
+    justify-content: center;
+}
+
+
+.chat-message.system .message-bubble {
+    background: var(--system-message-background);
+    color: var(--system-message-text);
+    font-style: italic;
+}
+
+
+/* ======================================================================
+   Streaming Response
+   ====================================================================== */
+
+.message-streaming {
+    opacity: 0.85;
+}
+
+
+.message-streaming::after {
+    content: "▋";
+    margin-left: var(--spacing-2xs);
+    animation: aura-caret 800ms infinite;
+}
+
+
+/* ======================================================================
+   Input Area
+   ====================================================================== */
+
+#chat-input {
+    background: var(--panel-background);
+    border-top:
+        var(--border-width)
+        solid
+        var(--border-color);
+}
+
+
+/* ======================================================================
+   Prompt Input
+   ====================================================================== */
+
+#prompt-input {
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    background: var(--input-background);
+    color: var(--text-primary);
+
+    border:
+        var(--border-width)
+        solid
+        var(--input-border);
+
+    border-radius: var(--radius-md);
+    outline: none;
+    resize: vertical;
+}
+
+
+#prompt-input::placeholder {
+    color: var(--text-muted);
+}
+
+
+#prompt-input:focus {
+    border-color: var(--accent-color);
+}
+
+/* ======================================================================
+   Send Button
+   ====================================================================== */
+
+#send-button {
+    padding:
+        var(--spacing-sm)
+        var(--spacing-lg);
+
+    background: var(--button-background);
+    color: var(--button-text);
+    border:
+        var(--border-width)
+        solid
+        var(--button-border);
+
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+#send-button:hover {
+    background: var(--button-hover);
+}
+
+
+#send-button:active {
+    background: var(--button-active);
+}
+
+
+#send-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ======================================================================
+   Emoji Picker
+   ====================================================================== */
+
+.chat-input-row {
+    position: relative;
+}
+
+
+.chat-input-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+
+.chat-emoji-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-color);
+
+    border-radius: var(--radius-md);
+
+    background:
+        var(--panel-background);
+
+    color:
+        var(--text-primary);
+
+    cursor: pointer;
+}
+
+
+.chat-emoji-button:hover {
+    background:
+        var(--hover-background);
+}
+
+
+.chat-emoji-button:active {
+    transform: translateY(1px);
+}
+
+
+/* ----------------------------------------------------------------------
+   Picker
+   ---------------------------------------------------------------------- */
+
+.emoji-picker {
+    position: absolute;
+
+    left: 0;
+    bottom: calc(100% + var(--spacing-sm));
+
+    display: none;
+
+    grid-template-columns:
+        repeat(8, 1fr);
+
+    gap: 4px;
+
+    width: 320px;
+
+    padding: var(--spacing-sm);
+
+    background:
+        var(--panel-background);
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-color);
+
+    border-radius:
+        var(--radius-lg);
+
+    box-shadow:
+        var(--shadow-lg);
+
+    z-index: 100;
+}
+
+
+.emoji-picker.visible {
+    display: grid;
+}
+
+
+.emoji-picker button {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    border: 0;
+
+    border-radius:
+        var(--radius-sm);
+
+    background: transparent;
+
+    font-size: 1.2rem;
+
+    cursor: pointer;
+}
+
+
+.emoji-picker button:hover {
+    background:
+        var(--hover-background);
+}
+
+/* ======================================================================
+   Caret Animation
+   ====================================================================== */
+
+@keyframes aura-caret {
+    0%,
+    49% { opacity: 1; }
+    50%,
+    100% { opacity: 0; }
+}
+
+/* ======================================================================
+   Phase 1 — Image Attachments
+   ====================================================================== */
+
+.chat-input-row {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    gap: var(--spacing-sm);
+}
+#prompt-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+}
+.chat-attachment-button {
+    width: 40px;
+    min-height: 40px;
+    flex-shrink: 0;
+    border:
+        var(--border-width)
+        solid
+        var(--button-border);
+    border-radius: var(--radius-md);
+    background: var(--button-background);
+    color: var(--button-text);
+    font: inherit;
+    font-size: var(--font-size-lg);
+    cursor: pointer;
+}
+
+.chat-attachment-button:hover {
+    background: var(--button-hover);
+}
+
+.chat-image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.chat-image-attachment {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    overflow: hidden;
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--panel-background);
+}
+
+.chat-image-attachment img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.chat-image-attachment button {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-round);
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    cursor: pointer;
+}
+/* ======================================================================
+   Message Attachments
+   ====================================================================== */
+
+.message-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.message-attachment-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+}
+
+/* ---------------------------------------------------------
+    THE LOADING WIDGET CONTAINER
+    This serves as the anchor point for all layers.
+--------------------------------------------------------- */
+:root {
+    --widget-width: 125px;         /* Total width/height of the widget */
+    --widget-size: 50px;         /* Total width/height of the widget */
+    --border-thickness: 5px;      /* Thickness of the spinning ring */
+    --border-radius: 25px;      /* Thickness of the spinning ring */
+    --bg-color: #1a1a1a;          /* The background color behind the loader */
+    --inner-bg:  #c21717;          /* Color that masks the center to create 'ring' effect */
+    --spin-speed: 2.5s;             /* Duration of one full rotation */
+    
+    /* Our Four Distinct Colors */
+    --color-1: #ff00c8; /* Magenta/Pink */
+    --color-2: #7a0eff; /* Electric Blue/Purple */
+    --color-3: #00d4ff; /* Cyan/Light Blue */
+    --color-4: #39ff14; /* Neon Green */
+}
+/* ---------------------------------------------------------
+    THE LOADING WIDGET CONTAINER
+    This serves as the anchor point for all layers.
+--------------------------------------------------------- */
+.loading-widget {
+    position: relative; /* Essential for positioning pseudo-elements */
+    width: var(--widget-width);
+    height: var(--widget-size);    
+    overflow: hidden;
+    display: flex;  
+    justify-content: center;
+    align-self: center;       /* Allows centering content inside */
+    align-items:center;  
+    border-radius: var(--border-radius);
+    border-style: line;
+}
+
+/* ---------------------------------------------------------
+    THE SPINNING GRADIENT LAYER (::before)
+    This element contains the colors and performs the rotation.
+--------------------------------------------------------- */
+.loading-widget::before {
+    content: ''; /* Required for pseudo-elements to render */
+    position: absolute;
+    /* We expand this slightly beyond the container's bounds 
+        to ensure no gaps appear during high-speed rotation */
+    width: calc(200px + var(--border-thickness)); 
+    height: calc(200px + var(--border-thickness));
+    background: conic-gradient(
+        var(--color-1), 
+        var(--color-2), 
+        var(--color-3), 
+        var(--color-4), 
+        var(--color-1) /* Reverting to color 1 creates a seamless loop */
+    );
+    border-radius: 50%;
+    animation: spin var(--spin-speed) linear infinite;
+}
+
+/* ---------------------------------------------------------
+    THE MASK LAYER (::after or inner div)
+    This covers the center, leaving only the outer rim visible.
+--------------------------------------------------------- */
+.loading-widget::after {
+    content: 'Aura'; /* Text inside the widget */
+    position: absolute;
+    
+    /* We offset this by the thickness to create a "hollow" look */
+    width: calc(100% - var(--border-thickness) * 2);
+    height: calc(100% - var(--border-thickness) * 2);
+    background-color: var(--sidebar-background);
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(255, 255, 255);
+    font-weight: bold;           
+    text-transform: uppercase;
+    font-size: 125%;
+}
+
+/* ---------------------------------------------------------
+    THE ANIMATION KEYFRAMES
+    A simple linear rotation from start to end of the circle.
+--------------------------------------------------------- */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ======================================================================
+   Agent mode and task-plan popup
+   ====================================================================== */
+.chat-mode-button {
+    min-height: 40px;
+    padding: 0 var(--spacing-md);
+    border: var(--border-width) solid var(--button-border);
+    border-radius: var(--radius-md);
+    background: var(--button-background);
+    color: var(--button-text);
+    cursor: pointer;
+}
+.chat-mode-button.active,
+#agent-mode-button[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    background: var(--accent-color);
+    color: #fff;
+    font-weight: var(--font-weight-semibold);
+    box-shadow: inset 0 0 0 1px var(--accent-color), 0 0 0 2px color-mix(in srgb, var(--accent-color) 30%, transparent);
+}
+.chat-mode-button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+.agent-plan-overlay[hidden] { display: none; }
+.agent-plan-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    pointer-events: none;
+}
+.agent-plan-window {
+    position: absolute;
+    top: 72px;
+    right: 24px;
+    width: min(460px, calc(100vw - 32px));
+    max-height: min(76vh, 760px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: auto;
+    color: var(--text-primary);
+    background: var(--panel-background);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+.agent-plan-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: var(--border-width) solid var(--border-subtle);
+}
+.agent-plan-header h2 { margin: 0; font-size: var(--font-size-lg); }
+.agent-plan-header p { margin: var(--spacing-xs) 0 0; color: var(--text-muted); font-size: var(--font-size-xs); }
+#agent-plan-close {
+    width: 32px; height: 32px; border: 0; border-radius: var(--radius-sm);
+    background: transparent; color: var(--text-primary); font-size: 1.4rem; cursor: pointer;
+}
+.agent-plan-goal { padding: var(--spacing-md) var(--spacing-lg); font-weight: var(--font-weight-medium); }
+.agent-plan-steps { margin: 0; padding: 0 var(--spacing-lg) var(--spacing-lg) 2.6rem; overflow-y: auto; }
+.agent-plan-step { margin-bottom: var(--spacing-sm); padding: var(--spacing-sm); border: var(--border-width) solid var(--border-subtle); border-radius: var(--radius-md); }
+.agent-plan-step-title { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+.agent-plan-step.completed .agent-plan-step-title { color: var(--accent-color); }
+.agent-plan-step-result { max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--font-size-xs); color: var(--text-secondary); }
+.agent-plan-footer { display: flex; justify-content: flex-end; padding: var(--spacing-sm) var(--spacing-lg); border-top: var(--border-width) solid var(--border-subtle); }
+#agent-cancel-button { padding: var(--spacing-xs) var(--spacing-md); border: var(--border-width) solid var(--button-border); border-radius: var(--radius-md); background: var(--button-background); color: var(--button-text); cursor: pointer; }
+#agent-cancel-button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 700px) { .agent-plan-window { top: 12px; right: 12px; max-height: calc(100vh - 24px); } }

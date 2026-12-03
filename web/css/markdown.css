@@ -1,0 +1,357 @@
+/* ======================================================================
+   Aura 2.0
+   web/css/markdown.css
+
+   Markdown rendering styles.
+
+   Responsibilities
+   ----------------
+   • Typography
+   • Headings
+   • Paragraphs
+   • Lists
+   • Tables
+   • Blockquotes
+   • Inline code
+   • Code blocks
+   • Horizontal rules
+   • Links
+   • Images
+
+   This stylesheet styles only rendered markdown contained inside
+   .markdown-content elements.
+
+   Syntax highlighting is intentionally handled separately by the
+   JavaScript markdown renderer.
+   ====================================================================== */
+
+
+/* ======================================================================
+   Markdown Container
+   ====================================================================== */
+
+.markdown-content {
+    line-height: 1.65;
+    color: inherit;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================================
+   Paragraphs
+   ====================================================================== */
+
+.markdown-content p {
+    margin: 0.75rem 0;
+}
+
+.markdown-content p:first-child {
+    margin-top: 0;
+}
+
+.markdown-content p:last-child {
+    margin-bottom: 0;
+}
+
+/* ======================================================================
+   Headings
+   ====================================================================== */
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+    margin-top: 1.6rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.25;
+    font-weight: 600;
+}
+
+.markdown-content h1 {
+    font-size: 2rem;
+}
+.markdown-content h2 {
+    font-size: 1.7rem;
+}
+
+.markdown-content h3 {
+    font-size: 1.45rem;
+}
+
+.markdown-content h4 {
+    font-size: 1.2rem;
+}
+
+.markdown-content h5 {
+    font-size: 1.05rem;
+}
+
+.markdown-content h6 {
+    font-size: 0.95rem;
+}
+
+/* ======================================================================
+   Lists
+   ====================================================================== */
+
+.markdown-content ul,
+.markdown-content ol {
+    margin: 0.75rem 0;
+    padding-left: 2rem;
+}
+
+.markdown-content li {
+    margin: 0.35rem 0;
+}
+
+.markdown-content li > ul,
+.markdown-content li > ol {
+    margin-top: 0.35rem;
+}
+
+/* ======================================================================
+   Links
+   ====================================================================== */
+
+.markdown-content a {
+    color: var(--link-color);
+    text-decoration: none;
+}
+
+.markdown-content a:hover {
+    text-decoration: underline;
+}
+
+/* ======================================================================
+   Strong / Emphasis
+   ====================================================================== */
+
+.markdown-content strong {
+    font-weight: 700;
+}
+
+.markdown-content em {
+    font-style: italic;
+}
+
+/* ======================================================================
+   Horizontal Rule
+   ====================================================================== */
+
+.markdown-content hr {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ======================================================================
+   Blockquotes
+   ====================================================================== */
+
+.markdown-content blockquote {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid var(--accent-color);
+    background: var(--blockquote-background);
+    color: var(--blockquote-text);
+}
+
+.markdown-content blockquote p {
+    margin: 0;
+}
+
+
+/* ======================================================================
+   Inline Code
+   ====================================================================== */
+
+.markdown-content code:not(pre code) {
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    background: var(--inline-code-background);
+    color: var(--inline-code-text);    
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+    font-size: 0.92em;
+}
+
+/* ======================================================================
+   Code Blocks
+   ====================================================================== */
+
+.markdown-content pre {
+    position: relative;
+    margin: 1rem 0;
+    padding: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--code-background);
+    cursor: text;
+}
+
+.markdown-content pre code {
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+.code-copy-button {
+    
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background: var(--blockquote-background);
+    color: inherit;
+    cursor:pointer;
+}
+
+/* ======================================================================
+   Tables
+   ====================================================================== */
+
+.markdown-content table {
+    width: 100%;
+    margin: 1rem 0;
+    border-collapse: collapse;
+}
+
+.markdown-content th,
+.markdown-content td {
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.markdown-content th {
+    background: var(--table-header-background);
+    font-weight: 600;
+}
+
+
+/* ======================================================================
+   Images
+   ====================================================================== */
+
+.markdown-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1rem auto;
+    border-radius: 8px;
+}
+/* ======================================================================
+   Selection
+   ====================================================================== */
+
+.markdown-content ::selection {
+    background: var(--selection-background);
+    color: var(--selection-text);
+}
+
+/* ======================================================================
+   Scrollbars (Code Blocks)
+   ====================================================================== */
+
+.markdown-content pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+.markdown-content pre::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+}
+
+.markdown-content pre::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.markdown-content pre {
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--scrollbar-thumb)
+        transparent;
+}
+
+/* ======================================================================
+   KaTeX — Aura styling
+   ====================================================================== */
+
+.markdown-content .katex {
+    font-size: 1.04em;
+}
+
+/* Inline mathematics */
+.markdown-content .katex:not(.katex-display) {
+    color: var(--text-math);
+}
+
+/* Display mathematics */
+.markdown-content .katex-display {
+    margin: 1.1rem 0;
+    padding: 0.8rem 1rem;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    color: var(--text-math);
+
+    border-radius: 8px;
+}
+
+.markdown-content .katex .mord
+{
+    color: var(--text-math);
+}
+
+/* KaTeX's generated MathML should follow Aura's text color */
+.markdown-content .katex .mbin,
+.markdown-content .katex .mrel,
+.markdown-content .katex .mopen,
+.markdown-content .katex .mclose,
+.markdown-content .katex .mpunct,
+.markdown-content .katex .minner {
+    color: var(--accent-math);
+}
+
+/* Operators such as →, =, ≠, ≤, ≥ */
+.markdown-content .katex .mrel,
+.markdown-content .katex .mbin {
+    color: var(--accent-math);
+}
+
+/* Text generated through \text{} */
+.markdown-content .katex .text {
+    color: var(--text-math);
+}
+
+.markdown-content .katex-display {
+    background: var(--accent-mathbg);
+    border: 1px solid var(--border-color-math);
+}
+/* Prevent very wide equations from expanding the message bubble */
+.markdown-content .katex-display > .katex {
+    max-width: 100%;
+}
+
+.markdown-content .katex-display .katex-html {
+    overflow-x: auto;
+    overflow-y: hidden;
+}

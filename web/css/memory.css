@@ -1,0 +1,919 @@
+/*
+==============================================================================
+Aura 2.0
+web/css/memory.css
+
+Memory panel and memory update notification.
+==============================================================================
+*/
+
+
+/* ======================================================================
+   Sidebar controls
+   ====================================================================== */
+
+.sidebar-footer-controls {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: var(--spacing-xs);
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    border-top:
+        var(--border-width)
+        solid
+        var(--border-color);
+
+}
+
+
+.sidebar-control-button {
+
+    width: 100%;
+
+    min-height: 38px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    border:
+        var(--border-width)
+        solid
+        var(--button-border);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--button-background);
+
+    color:
+        var(--button-text);
+
+    font:
+        inherit;
+
+    font-size:
+        var(--font-size-sm);
+
+    font-weight:
+        var(--font-weight-medium);
+
+    cursor:
+        pointer;
+
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+
+}
+
+
+.sidebar-control-button:hover {
+
+    background:
+        var(--button-hover);
+
+}
+
+
+.sidebar-control-button:active {
+
+    background:
+        var(--button-active);
+
+}
+
+
+.sidebar-control-button:focus-visible {
+
+    outline:
+        var(--border-width-heavy)
+        solid
+        var(--accent-color);
+
+    outline-offset: 2px;
+
+}
+
+
+/* ======================================================================
+   Memory overlay
+   ====================================================================== */
+
+.memory-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1100;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: var(--spacing-xl);
+
+    background:
+        rgba(0, 0, 0, 0.45);
+
+    backdrop-filter:
+        blur(4px);
+
+}
+
+
+.memory-overlay[hidden] {
+
+    display: none;
+
+}
+
+
+.memory-window {
+
+    width: min(
+        900px,
+        calc(100vw - 40px)
+    );
+
+    height: min(
+        760px,
+        calc(100vh - 40px)
+    );
+
+    display: flex;
+
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background:
+        var(--panel-background);
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+    border-radius:
+        var(--radius-lg);
+
+    box-shadow:
+        var(--shadow-lg);
+
+}
+
+
+/* ======================================================================
+   Header
+   ====================================================================== */
+
+.memory-header {
+
+    min-height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: var(--spacing-lg);
+
+    padding:
+        var(--spacing-md)
+        var(--spacing-xl);
+
+    border-bottom:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+}
+
+
+#memory-title {
+
+    color:
+        var(--text-primary);
+
+    font-size:
+        var(--font-size-xl);
+
+    font-weight:
+        var(--font-weight-semibold);
+
+}
+
+
+.memory-subtitle {
+
+    margin-top:
+        var(--spacing-2xs);
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        var(--font-size-xs);
+
+    max-width: 60vw;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+
+.memory-close {
+
+    width: 36px;
+
+    height: 36px;
+
+    flex-shrink: 0;
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        transparent;
+
+    color:
+        var(--text-secondary);
+
+    font-size:
+        1.5rem;
+
+    line-height: 1;
+
+    cursor:
+        pointer;
+
+}
+
+
+.memory-close:hover {
+
+    background:
+        var(--button-hover);
+
+    color:
+        var(--text-primary);
+
+}
+
+
+/* ======================================================================
+   Body
+   ====================================================================== */
+
+.memory-body {
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    padding:
+        var(--spacing-lg)
+        var(--spacing-xl);
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        var(--scrollbar-thumb)
+        transparent;
+
+}
+
+
+.memory-section {
+
+    padding:
+        var(--spacing-lg) 0;
+
+    border-bottom:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+}
+
+
+.memory-section:first-child {
+
+    padding-top:
+        var(--spacing-xs);
+
+}
+
+
+.memory-section:last-child {
+
+    border-bottom: none;
+
+}
+
+
+.memory-section-title {
+
+    margin-bottom:
+        var(--spacing-sm);
+
+    color:
+        var(--text-primary);
+
+    font-size:
+        var(--font-size-sm);
+
+    font-weight:
+        var(--font-weight-semibold);
+
+    letter-spacing:
+        0.02em;
+
+}
+
+
+.memory-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap:
+        var(--spacing-xs);
+
+    padding-left:
+        1.2rem;
+
+    color:
+        var(--text-secondary);
+
+}
+
+
+.memory-list li {
+
+    padding-left:
+        var(--spacing-2xs);
+
+    line-height:
+        1.5;
+
+}
+
+
+.memory-empty {
+
+    min-height: 280px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    gap:
+        var(--spacing-sm);
+
+    color:
+        var(--text-muted);
+
+}
+
+
+.memory-empty-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    display: grid;
+
+    place-items: center;
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+    border-radius:
+        var(--radius-round);
+
+    color:
+        var(--accent-color);
+
+    font-weight:
+        var(--font-weight-bold);
+
+}
+
+
+.memory-empty h3 {
+
+    color:
+        var(--text-primary);
+
+    font-size:
+        var(--font-size-md);
+
+}
+
+
+.memory-empty p {
+
+    max-width: 420px;
+
+    line-height:
+        1.5;
+
+}
+
+
+.memory-empty-inline {
+
+    min-height: 100px;
+
+    justify-content: flex-start;
+
+    align-items: flex-start;
+
+    text-align: left;
+
+}
+
+
+/* ======================================================================
+   Episodes
+   ====================================================================== */
+
+.memory-episode-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap:
+        var(--spacing-sm);
+
+}
+
+
+.memory-episode {
+
+    padding:
+        var(--spacing-md);
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--background);
+
+}
+
+
+.memory-episode-date {
+
+    display: block;
+
+    margin-bottom:
+        var(--spacing-xs);
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        var(--font-size-xs);
+
+}
+
+
+.memory-episode-summary {
+
+    color:
+        var(--text-secondary);
+
+    line-height:
+        1.5;
+
+}
+
+
+.memory-episode-group {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap:
+        var(--spacing-2xs);
+
+    margin-top:
+        var(--spacing-sm);
+
+}
+
+
+.memory-episode-group-label {
+
+    width: 100%;
+
+    margin-bottom:
+        var(--spacing-2xs);
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        var(--font-size-xs);
+
+}
+
+
+.memory-episode-tag {
+
+    padding:
+        0.25rem 0.5rem;
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+    border-radius:
+        var(--radius-round);
+
+    color:
+        var(--text-secondary);
+
+    background:
+        var(--panel-background);
+
+    font-size:
+        var(--font-size-xs);
+
+}
+
+
+/* ======================================================================
+   Metadata
+   ====================================================================== */
+
+.memory-metadata-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        auto 1fr;
+
+    gap:
+        var(--spacing-xs)
+        var(--spacing-lg);
+
+    color:
+        var(--text-secondary);
+
+    font-size:
+        var(--font-size-sm);
+
+}
+
+
+.memory-metadata-grid dt {
+
+    color:
+        var(--text-muted);
+
+}
+
+
+.memory-metadata-grid dd {
+
+    overflow-wrap:
+        anywhere;
+
+}
+
+
+/* ======================================================================
+   Footer
+   ====================================================================== */
+
+.memory-footer {
+
+    min-height: 64px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap:
+        var(--spacing-md);
+
+    padding:
+        var(--spacing-md)
+        var(--spacing-xl);
+
+    border-top:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+}
+
+
+.memory-status {
+
+    margin-right:
+        auto;
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        var(--font-size-xs);
+
+}
+
+
+.memory-dismiss {
+
+    min-width: 80px;
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-lg);
+
+    border:
+        var(--border-width)
+        solid
+        var(--button-border);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--button-background);
+
+    color:
+        var(--button-text);
+
+    font:
+        inherit;
+
+    cursor:
+        pointer;
+
+}
+
+
+.memory-dismiss:hover {
+
+    background:
+        var(--button-hover);
+
+}
+
+
+/* ======================================================================
+   Toast notification
+   ====================================================================== */
+
+.memory-toast-region {
+
+    position: fixed;
+
+    right:
+        var(--spacing-lg);
+
+    bottom:
+        var(--spacing-lg);
+
+    z-index:
+        2000;
+
+    pointer-events:
+        none;
+
+}
+
+
+.memory-toast {
+
+    min-width:
+        190px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap:
+        var(--spacing-sm);
+
+    padding:
+        var(--spacing-sm)
+        var(--spacing-md);
+
+    border:
+        var(--border-width)
+        solid
+        var(--border-subtle);
+
+    border-radius:
+        var(--radius-md);
+
+    background:
+        var(--panel-background);
+
+    color:
+        var(--text-primary);
+
+    box-shadow:
+        var(--shadow-md);
+
+    opacity:
+        0;
+
+    transform:
+        translateY(8px);
+
+    transition:
+        opacity var(--transition-fast),
+        transform var(--transition-fast);
+
+}
+
+
+.memory-toast.visible {
+
+    opacity:
+        1;
+
+    transform:
+        translateY(0);
+
+}
+
+
+.memory-toast-mark {
+
+    width:
+        22px;
+
+    height:
+        22px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    border:
+        var(--border-width)
+        solid
+        var(--accent-color);
+
+    border-radius:
+        var(--radius-round);
+
+    color:
+        var(--accent-color);
+
+    font-size:
+        var(--font-size-xs);
+
+    font-weight:
+        var(--font-weight-bold);
+
+}
+
+
+.memory-toast-message {
+
+    font-size:
+        var(--font-size-sm);
+
+}
+
+
+/* ======================================================================
+   Responsive
+   ====================================================================== */
+
+@media (max-width: 700px) {
+
+    .memory-overlay {
+
+        padding:
+            0;
+
+    }
+
+
+    .memory-window {
+
+        width:
+            100%;
+
+        height:
+            100%;
+
+        border-radius:
+            0;
+
+    }
+
+
+    .memory-header,
+    .memory-body,
+    .memory-footer {
+
+        padding-left:
+            var(--spacing-lg);
+
+        padding-right:
+            var(--spacing-lg);
+
+    }
+
+}
+
+
+@media (max-width: 520px) {
+
+    .memory-metadata-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            var(--spacing-2xs);
+
+    }
+
+
+    .memory-metadata-grid dd {
+
+        margin-bottom:
+            var(--spacing-xs);
+
+    }
+
+
+    .memory-toast-region {
+
+        left:
+            var(--spacing-md);
+
+        right:
+            var(--spacing-md);
+
+        bottom:
+            var(--spacing-md);
+
+    }
+
+
+    .memory-toast {
+
+        width:
+            100%;
+
+    }
+
+}
