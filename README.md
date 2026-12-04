@@ -1,4 +1,5 @@
 ![Aura ](thumbs/Aura_logo_Crop.png)
+
 Aura is your local hosted Large langiage Model harness with agentic capabilities based arround the Gemma 4 Model Familiy.  
 It's as well compatible with other models just with the swap of the think token based on model's required think token.
 
