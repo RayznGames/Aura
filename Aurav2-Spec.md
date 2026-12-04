@@ -44,26 +44,21 @@ Aura shall follow these principles:
 # 3. System Architecture
 
 ```
-                 Browser
-        HTML / CSS / Javascript
-                 │
-         Persistent WebSocket
-                 │
-          Aura Socket Server
-                 │
-          Internal Message Bus
-                 │
- ┌─────────┬─────────┬──────────┬──────────┐
- │         │         │          │          │
-Conversation LLM   Memory     Files     Audio
- Manager    Manager Manager   Manager   Manager
- │
- │
- Agent Manager
- │
- Task Planner
- │
- llama.cpp
+                      Browser
+                HTML / CSS / Javascript
+                        │
+                Persistent WebSocket
+                        │
+                Aura Socket Server
+                        │
+                Internal Message Bus
+                        │
+        ┌─────────┬─────────┬──────────┬──────────┐──────────┐
+        │         │         │          │          │          │
+    Conversation  LLM      Memory     Files      Audio     Agent Manager
+     Manager    Manager   Manager    Manager    Manager      │
+                  │                                          │
+                llama.cpp                                 Task Planner 
 ```
 
 Only the Socket Server communicates externally.
@@ -166,13 +161,9 @@ Instead of
 
 ```
 ConversationManager
-
 ↓
-
 AudioManager
-
 ↓
-
 Browser
 ```
 
@@ -180,27 +171,16 @@ Aura becomes
 
 ```
 ConversationManager
-
 ↓
-
 Publish Event
-
 ↓
-
 Message Bus
-
 ↓
-
 Subscribers
-
 ↓
-
 AudioManager
-
 SocketServer
-
 MemoryManager
-
 Logger
 ```
 
@@ -266,13 +246,9 @@ Every browser response is likewise an event packet.
 
 ```
 chat.send
-
 chat.begin
-
 chat.token
-
 chat.complete
-
 chat.cancel
 ```
 
@@ -282,15 +258,10 @@ chat.cancel
 
 ```
 conversation.list
-
 conversation.open
-
 conversation.create
-
 conversation.rename
-
 conversation.delete
-
 conversation.updated
 ```
 
@@ -300,7 +271,6 @@ conversation.updated
 
 ```
 memory.summary
-
 memory.updated
 ```
 
@@ -310,11 +280,8 @@ memory.updated
 
 ```
 files.list
-
 files.created
-
 files.updated
-
 files.deleted
 ```
 
@@ -324,13 +291,9 @@ files.deleted
 
 ```
 agent.start
-
 agent.progress
-
 agent.step
-
 agent.complete
-
 agent.cancel
 ```
 
@@ -346,17 +309,15 @@ error
 
 # 11. Conversation Storage
 
-Each conversation is stored independently.
+Each conversation is stored independently. 
 
 ```
 conversation_files/
-
-Conversation_0.json
-
-Conversation_1.json
-
-Conversation_2.json
+    Conversation_0.json
+    Conversation_1.json
+    Conversation_2.json
 ```
+(Taken the ID folder approach, for stateless retrieval + conversation memory storage)
 
 Format
 
@@ -378,34 +339,22 @@ Future metadata (tags, pinned state, model used, token count) can be added witho
 
 ```
 web/
-
-index.html
+    index.html
 
 css/
-
-layout.css
-
-chat.css
-
-sidebar.css
-
-markdown.css
-
-themes.css
+    layout.css
+    chat.css
+    sidebar.css
+    markdown.css
+    themes.css
 
 js/
-
-socket.js
-
-chat.js
-
-sidebar.js
-
-markdown.js
-
-state.js
-
-ui.js
+    socket.js
+    chat.js
+    sidebar.js
+    markdown.js
+    state.js
+    ui.js
 
 assets/
 ```
@@ -430,33 +379,19 @@ LLM output streams directly to the browser.
 
 ```
 User
-
 ↓
-
 chat.send
-
 ↓
-
 LLM begins
-
 ↓
-
 chat.begin
-
 ↓
-
 chat.token
-
 ↓
-
 chat.token
-
 ↓
-
 chat.token
-
 ↓
-
 chat.complete
 ```
 
@@ -470,22 +405,15 @@ Audio remains backend-only.
 
 ```
 chat.complete
-
 ↓
-
 audio.request
-
 ↓
-
 Piper
-
 ↓
-
 Playback
 ```
 
 Future enhancement:
-
 Audio streaming may begin before generation completes.
 
 ---
@@ -494,21 +422,13 @@ Audio streaming may begin before generation completes.
 
 ```
 chat.complete
-
 ↓
-
 ScriptExtractor
-
 ↓
-
 Filename Generator
-
 ↓
-
 FileManager
-
 ↓
-
 files.created
 ```
 
@@ -524,13 +444,9 @@ Agent execution consists of two distinct phases.
 
 ```
 Prompt
-
 ↓
-
 Task Planner
-
 ↓
-
 Task Array
 ```
 
@@ -557,21 +473,13 @@ Example
 
 ```
 Task
-
 ↓
-
 LLM
-
 ↓
-
 Result
-
 ↓
-
 Context Update
-
 ↓
-
 Next Task
 ```
 
@@ -583,25 +491,15 @@ Each completed task becomes additional context.
 
 ```
 Main Thread
-
 ↓
-
 Socket Server
-
 ↓
-
 Worker Queue
-
 ↓
-
 LLM Thread
-
 ↓
-
 Message Bus
-
 ↓
-
 Browser
 ```
 
@@ -678,10 +576,10 @@ Including a protocol version early makes it much easier to evolve the frontend a
 | Token Streaming          | Complete       |
 | Threaed LLM Inference    | Complete       |
 | Memory                   | Complete       |
-| Script extraction        | Not started    |
+| Agent framework          | Complete       |
 | File management          | Not started    |
 | Audio                    | Not started    |
-| Agent framework          | Not started    |
+| Script extraction        | Not started    |
 
 ==================================================
 

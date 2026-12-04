@@ -1,0 +1,2 @@
+websockets
+llama-cpp-python
